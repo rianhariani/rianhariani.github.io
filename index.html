@@ -49,6 +49,7 @@
   .card p{margin:0 0 10px;font-size:15px}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
   .tags span{background:var(--tag);border-radius:4px;padding:2px 8px;font-size:12px;color:var(--muted)}
+  .card img{width:100%;height:auto;border-radius:6px;margin:0 0 12px;background:#fff;border:1px solid var(--line)}
   .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px}
   .ph{background:#fff4d6;color:#5c4400;padding:0 4px;border-radius:3px;font-size:.92em}
   .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
@@ -68,6 +69,7 @@
 
 <nav><div class="wrap">
   <a class="brand" href="#top">Rian Hariani</a>
+  <a href="#education">Education</a>
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
   <a href="#leadership">Leadership</a>
@@ -104,6 +106,18 @@
       </div>
     </section>
 
+    <section id="education">
+      <h3 class="sec">Education</h3>
+      <div class="item">
+        <div class="item-head"><h4>The University of Hong Kong, Bachelor of Economics and Finance</h4><span class="when">2025 to 2029 (expected)</span></div>
+        <ul>
+          <li>Cumulative GPA: 3.67/4.30 (First Class Honours)</li>
+          <li>Scholarship: HKSAR Government Scholarship Fund</li>
+          <li>Relevant courses: Accounting Data Management and Analytics, Investment &amp; Portfolio Analysis, Fixed Income Securities, Derivatives, Alternative Investments</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="experience">
       <h3 class="sec">Experience</h3>
       <div class="item">
@@ -128,6 +142,7 @@
       <h3 class="sec">Projects</h3>
       <div class="cards">
         <article class="card">
+          <img src="h1_chart.png" alt="Bar chart: share of late earnings reports by internal-control quality, Q1-Q3 and Q4">
           <h4>Running Late: Internal Control Weaknesses and Delayed Earnings Announcements</h4>
           <div class="tags"><span>R</span><span>tidyverse</span><span>SQL (WRDS)</span><span>regression</span><span>event study</span></div>
           <p>When a firm misses its usual earnings date, is something wrong, and does the market notice? With Tam Yik Yin Matt, I combined Compustat, CRSP, Audit Analytics and I/B/E/S data on 215,830 firm-quarters (7,678 US firms, 2010–2022).</p>
