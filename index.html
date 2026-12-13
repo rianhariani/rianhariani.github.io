@@ -24,7 +24,7 @@
   nav a{white-space:nowrap;font-size:15px}
   .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
   aside{position:sticky;top:76px;align-self:start}
-  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--accent-soft);color:var(--accent);
     display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
   aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
   aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
@@ -77,7 +77,7 @@
 
 <div class="layout" id="top">
   <aside>
-    <div class="avatar" aria-hidden="true">RH</div>
+    <img class="avatar" src="photo.jpg" alt="Rian Hariani">
     <div>
       <h2>Rian Hariani</h2>
       <p>Bachelor of Economics and Finance<br>The University of Hong Kong, 2029</p>
