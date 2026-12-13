@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accruals Anomaly | Rian Hariani</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d8dee4;
+    --accent:#1f4e79; --accent-soft:#e8f0f8; --tag:#eef1f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sample{background:#fff4d6;color:#5c4400;text-align:center;font-size:13px;padding:6px 16px}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;gap:20px;align-items:center;overflow-x:auto;padding:12px 16px;max-width:1040px;margin:0 auto}
+  nav .brand{font-weight:700;color:var(--text);white-space:nowrap;margin-right:auto}
+  nav a{white-space:nowrap;font-size:15px}
+  .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
+  aside{position:sticky;top:76px;align-self:start}
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
+  aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
+  aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
+  main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  main section:last-child{border-bottom:0}
+  h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+  h3.sec{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 16px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .targets li{background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{border:1px solid var(--accent);padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .item{margin-bottom:22px} .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+  .item h4{margin:0;font-size:17px} .when{color:var(--muted);font-size:14px}
+  .item .role{color:var(--muted);font-size:15px;margin:2px 0 6px}
+  .item ul{margin:6px 0 0;padding-left:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 10px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .tags span{background:var(--tag);border-radius:4px;padding:2px 8px;font-size:12px;color:var(--muted)}
+  .card img{width:100%;height:auto;border-radius:6px;margin:0 0 12px;background:#fff;border:1px solid var(--line)}
+  .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px}
+  .ph{background:#fff4d6;color:#5c4400;padding:0 4px;border-radius:3px;font-size:.92em}
+  .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
+  .skills dt{font-weight:600} .skills dd{margin:0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
+    aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .avatar{width:80px;height:80px;font-size:28px;margin:0}
+    aside ul{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px} aside li{margin:0}
+    h1{font-size:28px}
+    .skills{grid-template-columns:1fr} .skills dd{margin-bottom:8px}
+  }
+</style>
+<style>
+  .page{max-width:820px;margin:0 auto;padding:32px 16px 48px}
+  .page h1{font-size:32px;margin:6px 0 8px}
+  .back{font-size:14px}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 14px}
+  .page h2{font-size:20px;margin:30px 0 8px}
+  .page p,.page li{font-size:16px}
+  .page figure{margin:18px 0}
+  .page figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .page figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+  .keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+  .keynums div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .keynums b{display:block;font-size:24px;color:var(--accent)}
+  .keynums span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">Rian Hariani</a>
+  <a href="index.html#projects">All projects</a>
+</div></nav>
+<article class="page">
+  <a class="back" href="index.html#projects">&larr; Back to projects</a>
+  <h1>Is the Accruals Anomaly Still Alive?</h1>
+  <p class="meta">Course project, ACCT 3112 Accounting Data Management and Analytics, HKU · November 2026</p>
+  <div class="tags"><span>R</span><span>tidyverse</span><span>SQL (WRDS)</span><span>Compustat</span><span>CRSP</span><span>regression</span></div>
+
+  <h2>Question</h2>
+  <p>Accounting profit has two parts: cash that actually came in, and <em>accruals</em> (revenue booked but not yet collected, expenses not yet paid). Sloan (1996) found that investors treat both parts the same, even though accruals are less likely to last. Firms whose profits rely heavily on accruals were therefore overvalued, and firms with cash-backed profits undervalued. <strong>Does this pattern still hold today?</strong></p>
+  <div class="keynums">
+    <div><b>+10.3%</b><span>next-year abnormal return, lowest-accrual decile (1990–2005)</span></div>
+    <div><b>−4.7%</b><span>highest-accrual decile, same period</span></div>
+    <div><b>−2.1%</b><span>gap between the two in 2006–2022 (not significant)</span></div>
+  </div>
+  <h2>Data</h2>
+  <p>Annual financial statements of US industrial firms from Compustat (1989–2005, later extended to 2022) and monthly stock and market returns from CRSP, downloaded through WRDS with SQL and linked with the CRSP/Compustat link table. 84,272 firm-years have both accounting and return data.</p>
+  <h2>Method</h2>
+  <ul>
+    <li>Measured accruals from balance-sheet changes (non-cash current assets minus current liabilities, excluding short-term debt and taxes payable, minus depreciation), scaled by average total assets, and split earnings into an accrual and a cash-flow component.</li>
+    <li>Ranked firms into ten accrual deciles each year.</li>
+    <li>Computed each firm's abnormal return (stock return minus market return) over the 12 months starting four months after the fiscal year end, once the annual report is public.</li>
+    <li>Regressed abnormal returns on the decile groups, then repeated the full analysis for 2006–2022.</li>
+  </ul>
+  <figure><img src="accruals_chart.png" alt="Bar chart: abnormal return falls step by step from +10.3% in accrual decile 1 to -4.7% in decile 10, 1990-2005"></figure>
+  <h2>What I found</h2>
+  <p>In 1990–2005 returns fell almost step by step across the deciles: firms with the lowest accruals beat the market by 10.3% in the following year, while firms with the highest accruals lagged it by 4.7%. A strategy of buying the lowest decile and selling the highest would have earned about 15 percentage points a year.</p>
+  <figure><img src="accruals_spread.png" alt="Bar chart: the return gap between highest and lowest accrual deciles shrinks from -15.0% in 1990-2005 to -2.1% in 2006-2022"></figure>
+  <p>In 2006–2022 the pattern largely disappeared: the gap shrank to 2.1 percentage points and is no longer statistically significant. The most likely explanation is that the anomaly was traded away after it became widely known, as investors bought low-accrual stocks as soon as annual reports came out. The overpricing of high-accrual firms lasted longer, consistent with short-selling being costlier and riskier than buying.</p>
+  <h2>Limits</h2>
+  <p>Accruals are measured from balance-sheet changes, which mergers and other one-off events can distort, and the returns ignore trading costs. Accrual levels also differ across industries, so a real strategy would compare firms within the same industry.</p>
+
+</article>
+<footer>Rian Hariani · Built with GitHub Pages.</footer>
+</body>
+</html>
